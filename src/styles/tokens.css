@@ -1,0 +1,30 @@
+/* ─────────────────────────────────────────────
+   TOKENS DE MARCA — cambia aquí colores y tipografía
+   ───────────────────────────────────────────── */
+:root {
+  --ink: #0a0a0a;        /* negro del logotipo */
+  --paper: #f4f4f1;      /* blanco */
+  --mute: #8e8e8e;       /* gris neutro (decorativo y texto grande) */
+  --mute-ink: #5e5e5e;   /* gris legible para texto pequeño sobre papel */
+  --mute-paper: #a0a0a0; /* gris legible para texto pequeño sobre carbón */
+  --signal: #c7fb08;     /* verde del logotipo, el único acento */
+
+  /* Títulos: Unbounded, extendida y geométrica como el logotipo.
+     Texto e interfaz: Montserrat, la misma voz del lema "Estudio digital creativo". */
+  --font-display: 'Unbounded Variable', 'Unbounded', 'Arial Black', system-ui, sans-serif;
+  --font-text: 'Montserrat Variable', 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-ui: var(--font-text);
+
+  --hair: 1px;
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --margin: max(clamp(18px, 4vw, 64px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-in-out: cubic-bezier(0.7, 0, 0.2, 1);
+
+  /* Tema activo (lo cambia el recorrido por secciones) */
+  --fg: var(--ink);
+  --bg: var(--paper);
+}
+
+html[data-theme='dark'] { --fg: var(--paper); --bg: var(--ink); }
+html[data-theme='signal'] { --fg: var(--ink); --bg: var(--signal); }
