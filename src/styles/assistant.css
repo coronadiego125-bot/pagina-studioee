@@ -157,3 +157,16 @@ html.menu-open .fab { opacity: 0; visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .fab__elio, .avatar__eyes, .avatar__glint, .bot__typing span { animation: none; }
 }
+
+/* Teléfono: WhatsApp y Elio lado a lado (ocupan menos alto) y se esconden
+   mientras la persona baja leyendo; reaparecen al detenerse o al subir. */
+@media (max-width: 599px) {
+  .fab__stack { position: relative; flex-direction: row; align-items: flex-end; gap: 10px; }
+  .fab__teaser { position: absolute; right: 0; bottom: calc(100% + 14px); width: min(260px, calc(100vw - 24px)); max-width: none; }
+  .fab__wa { width: 48px; height: 48px; min-height: 48px; }
+  .fab__elio { width: 56px; height: 56px; box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px var(--signal); }
+  .fab__elio .avatar { width: 52px; height: 52px; }
+  .fab__dot { width: 12px; height: 12px; }
+  .fab { transition: transform 0.35s var(--ease), opacity 0.35s var(--ease); }
+  .fab.is-away { transform: translateY(calc(100% + 24px)); opacity: 0; }
+}

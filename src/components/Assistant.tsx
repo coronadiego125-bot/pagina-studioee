@@ -150,6 +150,27 @@ export function Assistant() {
     };
   }, []);
 
+  // En teléfono los botones se esconden al bajar leyendo y vuelven al detenerse o subir.
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    let idle = 0;
+    const onScroll = () => {
+      if (window.innerWidth >= 600) return;
+      const y = window.scrollY;
+      if (y > last + 6 && y > 240) setAway(true);
+      else if (y < last - 6) setAway(false);
+      last = y;
+      clearTimeout(idle);
+      idle = window.setTimeout(() => setAway(false), 900);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      clearTimeout(idle);
+    };
+  }, []);
+
   const dismissTeaser = () => {
     setTeaser(false);
     try {
@@ -273,7 +294,7 @@ export function Assistant() {
   const finished = step === STEPS.length;
 
   return (
-    <div className="fab" data-open={open || undefined}>
+    <div className={`fab${away && !open && !teaser ? ' is-away' : ''}`} data-open={open || undefined}>
       {/* Panel del asistente */}
       <section
         className={`bot${open ? ' is-open' : ''}`}

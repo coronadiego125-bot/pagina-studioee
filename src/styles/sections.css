@@ -575,3 +575,53 @@ body { font-weight: 450; }
   body { font-size: 18px; }
   .work__summary, .qa__a, .cap__body p { font-size: 19px; }
 }
+
+/* ═════════ Teléfono y tableta: más aire en titulares y textos ═════════
+   La letra del logotipo es muy ancha; en pantallas chicas se abre el espaciado
+   y el interlineado para que letras y renglones no se toquen. */
+@media (max-width: 899px) {
+  .hero__title, .mani__text, .works__title, .work__title, .caps__title, .faq__title,
+  .proc__word, .contact__title, .menu__list a, .cap__title { letter-spacing: -0.015em; }
+  .hero__title { line-height: 1.04; font-size: clamp(28px, calc((100vw - 2 * var(--margin)) / 8.45), 120px); }
+  .hero__line { padding: 0.03em 0 0.05em; }
+  .hero__strike::after { height: max(2px, 0.05em); }
+  .mani__text { line-height: 1.14; }
+  .works__title { line-height: 1; }
+  .work__title { line-height: 1.05; }
+  .work__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .work__meta .tag { margin-left: 0; }
+  .work__summary { font-size: 16px; line-height: 1.7; }
+  .work__info { gap: 12px; }
+  .caps__title, .faq__title { line-height: 1.06; }
+  .cap__row { padding: 20px 0; }
+  .cap__title { line-height: 1.22; }
+  .cap__body p { line-height: 1.7; }
+  .proc__word { line-height: 1.02; }
+  .proc__line { font-size: 16px; line-height: 1.7; }
+  .contact__title { line-height: 1.06; }
+  .contact__aside { font-size: 16px; line-height: 1.65; }
+  .menu__list a { padding: 14px 0 10px; }
+
+  /* Preguntas: texto de lectura, no de cartel */
+  .qa__q { align-items: start; padding: 20px 0; }
+  .qa__n { padding-top: 3px; }
+  .qa__text { font-family: var(--font-ui); font-weight: 700; font-size: 16px; line-height: 1.45; letter-spacing: 0; }
+  .qa__plus { margin-top: 2px; }
+  .qa__a { line-height: 1.75; }
+
+  /* Pie de página: el correo en su propia fila para que nada se encime */
+  .foot__col:nth-child(2) { grid-column: 1 / -1; }
+  .foot__col:nth-child(3), .foot__col:nth-child(4) { grid-column: span 6; }
+  .foot__col a, .foot__col p { overflow-wrap: anywhere; }
+  .foot__base { row-gap: 10px; }
+}
+@media (max-width: 599px) {
+  .foot { padding-bottom: 96px; }
+  .faq, .caps, .works { padding-left: 0; padding-right: 0; }
+}
+@media (max-width: 899px) {
+  .proc__panel--last { padding: 20px; }
+  .proc__panel--last .proc__word { font-size: clamp(26px, calc((100vw - 2 * var(--margin) - 40px) / 7.9), 96px); }
+  .proc__word { font-size: clamp(28px, calc((100vw - 2 * var(--margin)) / 7.9), 96px); }
+  .works__title { font-size: clamp(48px, 15vw, 120px); }
+}
