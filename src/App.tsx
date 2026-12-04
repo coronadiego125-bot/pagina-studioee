@@ -3,6 +3,7 @@ import '@fontsource-variable/montserrat';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/sections.css';
+import './styles/assistant.css';
 
 import { Intro } from './components/Intro';
 import { Nav } from './components/Nav';
@@ -14,6 +15,7 @@ import { Process } from './components/Process';
 import { Faq } from './components/Faq';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { Assistant } from './components/Assistant';
 import { useSectionTheme } from './lib/motion';
 
 export default function App() {
@@ -33,6 +35,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <Assistant />
     </>
   );
 }

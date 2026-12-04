@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { site } from '../content/site';
 import { Clock } from './Clock';
 import { Logo } from './Logo';
+import { mailtoHref } from '../lib/contact';
 
 const links = [
   { href: '#manifiesto', label: 'Manifiesto' },
@@ -84,7 +85,7 @@ export function Nav() {
           ))}
         </ol>
         <div className="menu__foot">
-          <a href={`mailto:${site.contact.email}`} tabIndex={open ? 0 : -1}>
+          <a href={mailtoHref()} tabIndex={open ? 0 : -1}>
             {site.contact.email}
           </a>
           <span>{site.location.city}</span>

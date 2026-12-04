@@ -1,0 +1,159 @@
+/* ═════════ Botones flotantes y asistente Elio ═════════ */
+.fab {
+  position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  font-family: var(--font-ui);
+  pointer-events: none;
+}
+.fab > * { pointer-events: auto; }
+html.play-intro .fab { display: none; }
+html.menu-open .fab { opacity: 0; visibility: hidden; }
+
+.fab__stack { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+
+/* Globo de invitación */
+.fab__teaser {
+  position: relative; max-width: 240px;
+  background: var(--paper); color: var(--ink);
+  border: var(--hair) solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  animation: popIn 0.5s var(--ease) both;
+}
+.fab__teaser::after {
+  content: ''; position: absolute; right: 26px; bottom: -8px; width: 14px; height: 14px;
+  background: var(--paper); border-right: var(--hair) solid var(--ink); border-bottom: var(--hair) solid var(--ink);
+  transform: rotate(45deg);
+}
+.fab__teaser-text {
+  display: block; width: 100%; text-align: left;
+  background: none; border: 0; padding: 14px 36px 14px 16px;
+  font-size: 14px; font-weight: 600; line-height: 1.4;
+}
+.fab__teaser-x { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; background: none; border: 0; }
+.fab__teaser-x span, .bot__close span { position: relative; display: block; width: 12px; height: 12px; margin: auto; }
+.fab__teaser-x span::before, .fab__teaser-x span::after,
+.bot__close span::before, .bot__close span::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 1.5px; background: currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.fab__teaser-x span::after, .bot__close span::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+/* WhatsApp */
+.fab__wa {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 48px; padding: 0 18px 0 14px;
+  background: var(--ink); color: var(--signal);
+  border: var(--hair) solid var(--signal);
+  text-decoration: none; font-size: 14px; font-weight: 700; letter-spacing: 0.04em;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.fab__wa:hover { background: var(--signal); color: var(--ink); }
+.fab__wa:active { transform: translateY(1px); }
+
+/* Elio */
+.fab__elio {
+  position: relative; width: 68px; height: 68px; padding: 2px;
+  background: var(--ink); border: 0; border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--signal);
+  transition: transform 0.35s var(--ease);
+  animation: bob 4.5s ease-in-out infinite;
+}
+.fab__elio:hover { transform: translateY(-3px) rotate(-4deg); animation-play-state: paused; }
+.fab__elio .avatar { width: 64px; height: 64px; border-radius: 50%; }
+.fab__elio:focus-visible { outline: 2px solid var(--signal); outline-offset: 6px; }
+.fab__dot {
+  position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--signal); border: 2px solid var(--ink);
+}
+.fab[data-open] .fab__dot { display: none; }
+
+.avatar__eyes { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
+.avatar__glint { animation: glint 6s ease-in-out infinite; }
+
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes glint { 0%, 70%, 100% { opacity: 0.85; } 80% { opacity: 0.1; } 90% { opacity: 1; } }
+@keyframes popIn { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+/* Panel */
+.bot {
+  width: min(390px, calc(100vw - 32px));
+  height: min(620px, calc(100vh - 140px)); height: min(620px, calc(100svh - 140px));
+  display: flex; flex-direction: column;
+  background: var(--paper); color: var(--ink);
+  border: var(--hair) solid var(--ink);
+  box-shadow: 6px 6px 0 var(--signal), 6px 6px 0 1px var(--ink);
+  animation: popIn 0.4s var(--ease) both;
+}
+.bot[hidden] { display: none; }
+.bot__head {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 12px 12px 14px;
+  background: var(--ink); color: var(--paper);
+}
+.bot__avatar { border-radius: 50%; flex: none; }
+.bot__who { flex: 1; min-width: 0; }
+.bot__name { font-family: var(--font-display); font-weight: 600; font-size: 17px; letter-spacing: -0.02em; line-height: 1.1; }
+.bot__role { font-size: 12px; color: var(--mute-paper); letter-spacing: 0.04em; }
+.bot__close { width: 44px; height: 44px; background: none; border: 0; color: var(--paper); }
+
+.bot__log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+.bot__msg {
+  max-width: 86%; padding: 10px 14px;
+  font-size: 15px; line-height: 1.45; white-space: pre-line;
+  animation: popIn 0.3s var(--ease) both;
+}
+.bot__msg--bot { align-self: flex-start; background: #ffffff; border: var(--hair) solid #d9d9d3; }
+.bot__msg--user { align-self: flex-end; background: var(--ink); color: var(--signal); font-weight: 600; }
+.bot__msg--summary { max-width: 100%; background: var(--signal); border-color: var(--ink); font-weight: 500; }
+.bot__typing { display: inline-flex; gap: 5px; padding: 14px 16px; }
+.bot__typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); animation: dots 1s infinite ease-in-out; }
+.bot__typing span:nth-child(2) { animation-delay: 0.15s; }
+.bot__typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes dots { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+.bot__options { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+.bot__chip {
+  min-height: 40px; padding: 8px 12px;
+  background: transparent; border: var(--hair) solid var(--ink); color: var(--ink);
+  font-size: 14px; font-weight: 600; text-align: left;
+  transition: background-color 0.2s, color 0.2s;
+}
+.bot__chip:hover, .bot__chip:focus-visible { background: var(--ink); color: var(--signal); }
+
+.bot__actions { display: flex; flex-direction: column; gap: 8px; padding-top: 6px; }
+.bot__cta {
+  display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px;
+  background: var(--ink); color: var(--signal); border: var(--hair) solid var(--ink);
+  font-size: 15px; font-weight: 700; letter-spacing: 0.02em; text-decoration: none;
+}
+.bot__cta:disabled { opacity: 0.6; }
+.bot__cta--ghost { background: transparent; color: var(--ink); }
+.bot__cta--ghost:hover { background: var(--signal); }
+.bot__restart { align-self: center; background: none; border: 0; padding: 8px; font-size: 13px; text-decoration: underline; color: var(--mute-ink); }
+
+.bot__input { position: relative; display: flex; border-top: var(--hair) solid var(--ink); }
+.bot__input input {
+  flex: 1; min-width: 0; padding: 14px; border: 0; background: #ffffff;
+  font-size: 16px; font-family: var(--font-ui);
+}
+.bot__input input:focus { outline: 2px solid var(--ink); outline-offset: -2px; }
+.bot__input button { width: 56px; border: 0; background: var(--ink); color: var(--signal); font-size: 20px; }
+.bot__input button:disabled { opacity: 0.45; }
+.bot__error { position: absolute; left: 0; right: 0; bottom: 100%; padding: 6px 14px; background: var(--ink); color: var(--paper); font-size: 13px; }
+
+/* Teléfono: botón de WhatsApp compacto y panel a pantalla casi completa */
+@media (max-width: 599px) {
+  .fab { right: 12px; bottom: 12px; }
+  .fab__wa { width: 52px; height: 52px; padding: 0; justify-content: center; }
+  .fab__wa-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .fab__elio { width: 60px; height: 60px; }
+  .fab__elio .avatar { width: 56px; height: 56px; }
+  .fab[data-open] .fab__stack { display: none; }
+  .bot { width: calc(100vw - 24px); height: calc(100vh - 24px); height: calc(100svh - 24px); box-shadow: none; }
+  .hero { padding-bottom: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fab__elio, .avatar__eyes, .avatar__glint, .bot__typing span { animation: none; }
+}

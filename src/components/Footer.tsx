@@ -1,5 +1,6 @@
 import { site } from '../content/site';
 import { Clock } from './Clock';
+import { mailtoHref, whatsappHref } from '../lib/contact';
 import wordmark from '../assets/brand/logo-word-color.webp';
 
 export function Footer() {
@@ -15,9 +16,9 @@ export function Footer() {
         </div>
         <div className="foot__col">
           <span className="label">Contacto</span>
-          <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+          <a href={mailtoHref()}>{site.contact.email}</a>
           {site.contact.whatsapp && (
-            <a href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer">
+            <a href={whatsappHref()} target="_blank" rel="noopener noreferrer">
               WhatsApp {site.contact.phoneDisplay}
             </a>
           )}

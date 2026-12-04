@@ -1,18 +1,15 @@
 import { useState, type FormEvent } from 'react';
 import { contactCopy, site } from '../content/site';
 import { useReveal } from '../lib/motion';
+import { mailtoHref, sendLead, whatsappHref } from '../lib/contact';
 
-type Status = { kind: 'idle' | 'sending' | 'ok' | 'error'; msg: string };
+type Status = { kind: 'idle' | 'sending' | 'ok' | 'error'; msg: string; href?: string };
 
 export function Contact() {
   const { contact } = site;
   const [status, setStatus] = useState<Status>({ kind: 'idle', msg: '' });
   const headRef = useReveal<HTMLHeadingElement>(0.3);
-  const isNetlify = contact.formMode === 'netlify';
-
-  const waHref = contact.whatsapp
-    ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappMessage)}`
-    : '';
+  const waHref = contact.whatsapp ? whatsappHref() : '';
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -20,53 +17,27 @@ export function Contact() {
     if (!form.reportValidity()) return;
     const data = new FormData(form);
     if (data.get('bot-field')) return;
+    const get = (k: string) => String(data.get(k) || '').trim();
 
-    const fields = {
-      nombre: String(data.get('nombre') || ''),
-      correo: String(data.get('correo') || ''),
-      empresa: String(data.get('empresa') || ''),
-      tipo: String(data.get('tipo') || ''),
-      presupuesto: String(data.get('presupuesto') || ''),
-      mensaje: String(data.get('mensaje') || ''),
-    };
-
-    if (contact.formMode === 'mailto' || (contact.formMode === 'endpoint' && !contact.formEndpoint)) {
-      const body = [
-        `Nombre: ${fields.nombre}`,
-        `Correo: ${fields.correo}`,
-        fields.empresa && `Empresa: ${fields.empresa}`,
-        fields.tipo && `Proyecto: ${fields.tipo}`,
-        fields.presupuesto && `Presupuesto: ${fields.presupuesto}`,
-        '',
-        fields.mensaje,
-      ]
-        .filter((l): l is string => typeof l === 'string')
-        .join('\n')
-        .replace(/\n{3,}/g, '\n\n');
-      window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(`Proyecto — ${fields.nombre}`)}&body=${encodeURIComponent(body)}`;
-      setStatus({ kind: 'ok', msg: 'Abrimos tu aplicación de correo con el mensaje listo para enviar.' });
-      return;
-    }
-
-    setStatus({ kind: 'sending', msg: 'Enviando…' });
-    try {
-      const res =
-        contact.formMode === 'netlify'
-          ? await fetch('/', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-              body: new URLSearchParams({ 'form-name': 'contacto', ...fields }).toString(),
-            })
-          : await fetch(contact.formEndpoint, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-              body: JSON.stringify(fields),
-            });
-      if (!res.ok) throw new Error(String(res.status));
+    setStatus({ kind: 'sending', msg: 'Enviando tu mensaje…' });
+    const res = await sendLead({
+      nombre: get('nombre'),
+      correo: get('correo'),
+      empresa: get('empresa'),
+      tipo: get('tipo'),
+      presupuesto: get('presupuesto'),
+      mensaje: get('mensaje'),
+      origen: 'formulario',
+    });
+    if (res.ok) {
       form.reset();
-      setStatus({ kind: 'ok', msg: 'Mensaje recibido. Te escribimos muy pronto.' });
-    } catch {
-      setStatus({ kind: 'error', msg: `No pudimos enviarlo. Escríbenos a ${contact.email}.` });
+      setStatus({ kind: 'ok', msg: `Mensaje enviado. Te respondemos a ${get('correo')} muy pronto.` });
+    } else {
+      setStatus({
+        kind: 'error',
+        msg: 'No pudimos enviarlo desde aquí. Abre tu correo con el mensaje ya escrito:',
+        href: res.href,
+      });
     }
   }
 
@@ -93,7 +64,7 @@ export function Contact() {
       <div className="contact__body grid">
         <div className="contact__aside">
           <p>{contactCopy.intro}</p>
-          <a className="contact__mail" href={`mailto:${contact.email}`}>{contact.email}</a>
+          <a className="contact__mail" href={mailtoHref()}>{contact.email}</a>
           {contact.phoneDisplay && <p className="contact__phone">Tel. y WhatsApp {contact.phoneDisplay}</p>}
           {waHref && (
             <a className="btn btn--ink" href={waHref} target="_blank" rel="noopener noreferrer">
@@ -102,15 +73,7 @@ export function Contact() {
           )}
         </div>
 
-        <form
-          className="form"
-          name="contacto"
-          method="POST"
-          onSubmit={onSubmit}
-          noValidate={false}
-          {...(isNetlify ? { 'data-netlify': 'true', 'netlify-honeypot': 'bot-field' } : {})}
-        >
-          {isNetlify && <input type="hidden" name="form-name" value="contacto" />}
+        <form className="form" name="contacto" method="POST" onSubmit={onSubmit}>
           <p className="form__hp" aria-hidden="true">
             <label>
               No llenar <input name="bot-field" tabIndex={-1} autoComplete="off" />
@@ -163,6 +126,12 @@ export function Contact() {
             </button>
             <p className={`form__status form__status--${status.kind}`} role="status" aria-live="polite">
               {status.msg}
+              {status.href && (
+                <>
+                  {' '}
+                  <a href={status.href}>Abrir correo</a>
+                </>
+              )}
             </p>
           </div>
         </form>

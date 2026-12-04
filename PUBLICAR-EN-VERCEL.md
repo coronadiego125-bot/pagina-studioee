@@ -76,8 +76,37 @@ Edita `src/content/site.ts` (textos, proyectos, contacto) o `src/styles/tokens.c
 - **Con GitHub**: abre el archivo en github.com → ícono de lápiz → edita → **Commit changes**. Vercel publica solo.
 - **Con la CLI**: guarda el cambio y ejecuta `npx vercel --prod`.
 
-## Formulario
+## Recibir los mensajes en tu Zoho Mail (formulario y asistente Elio)
 
-Viene en modo `mailto`: abre el correo del visitante con el mensaje listo para enviarse a `hola@estudioee.com.mx`.
-Si prefieres recibir los mensajes sin que el visitante use su correo, crea un formulario gratuito en
-[formspree.io](https://formspree.io), y en `site.ts` pon `formMode: 'endpoint'` y `formEndpoint: 'https://formspree.io/f/tu-id'`.
+El formulario y el asistente envían el mensaje **directo a tu bandeja**, desde tu propia cuenta de Zoho,
+mediante la función `api/contacto.js` que Vercel publica sola. Solo falta darle acceso a tu correo:
+
+1. **Crea una contraseña de aplicación en Zoho** (no uses tu contraseña normal):
+   entra a [accounts.zoho.com](https://accounts.zoho.com) → **Seguridad** → **Contraseñas específicas de la aplicación**
+   → **Generar nueva contraseña** → nombre: `Sitio web Vercel` → copia la contraseña que te muestra.
+   > Si tu cuenta no tiene verificación en dos pasos, actívala primero: es más seguro y habilita esta opción.
+2. En Vercel → tu proyecto → **Settings → Environment Variables**, agrega:
+
+   | Nombre | Valor |
+   |---|---|
+   | `ZOHO_USER` | `hola@estudioee.com.mx` |
+   | `ZOHO_PASS` | la contraseña de aplicación del paso 1 |
+
+   Opcionales: `CONTACT_TO` (si quieres recibir en otra dirección) y `ZOHO_SMTP_HOST`
+   (`smtppro.zoho.com` por defecto; usa `smtppro.zoho.eu` o `.in` si tu cuenta de Zoho está en ese centro de datos:
+   lo ves en la dirección con la que entras a Zoho Mail).
+3. **Deployments → ⋯ → Redeploy**.
+4. Prueba: llena el formulario del sitio. El correo llega a tu bandeja con el asunto "Formulario: …" o "Asistente Elio: …";
+   al darle **Responder**, le contestas directamente al cliente.
+
+**Mientras no configures Zoho**, el sitio usa como respaldo [FormSubmit](https://formsubmit.co) (gratuito):
+el primer mensaje provoca un correo de activación en `hola@estudioee.com.mx` que debes confirmar una sola vez.
+Si nada de eso responde, el sitio abre el correo del visitante con el mensaje ya escrito.
+Puedes cambiar este comportamiento con `formMode` en `src/content/site.ts`.
+
+## Asistente Elio
+
+El personaje de lentes en la esquina inferior derecha hace 7 preguntas (qué necesita, giro, objetivo, plazo, presupuesto,
+nombre y contacto), muestra un resumen con una recomendación de servicio y tiempo estimado, y lo envía al equipo
+por correo o lo continúa por WhatsApp con todo el resumen escrito. No usa servicios de IA de pago ni guarda datos.
+Sus preguntas y respuestas se editan en `src/components/Assistant.tsx`; nombre y mensaje de bienvenida en `site.ts → assistant`.

@@ -56,17 +56,13 @@ Todo está en **`src/content/site.ts`**:
 
 Colores y tipografías: **`src/styles/tokens.css`**.
 
-## Formulario de contacto
+## Formulario, WhatsApp y asistente
 
-En `site.ts → contact.formMode`:
-
-| Modo | Qué hace | Configuración |
-|---|---|---|
-| `'mailto'` (predeterminado) | Abre el correo del visitante con el mensaje ya escrito. Funciona en cualquier hosting. | Solo `email`. |
-| `'netlify'` | Netlify Forms recibe los mensajes y te los manda por correo (plan gratuito). | Despliega en Netlify y activa las notificaciones en *Forms*. |
-| `'endpoint'` | Envía JSON por POST a la URL que indiques (Formspree, Basin, tu API…). | `formEndpoint: 'https://…'`. |
-
-WhatsApp: `contact.whatsapp` en formato internacional solo con dígitos (México: `52` + 10 dígitos, por ejemplo `525650827015`). Déjalo vacío para ocultar el botón.
+- **Formulario y asistente Elio** envían el mensaje directo a `hola@estudioee.com.mx` desde tu Zoho Mail (función `api/contacto.js`).
+  Configuración en `PUBLICAR-EN-VERCEL.md` (variables `ZOHO_USER` y `ZOHO_PASS`). Respaldo automático: FormSubmit y, al final, `mailto`.
+- **Enlaces de correo**: abren un correo nuevo ya dirigido a STUDIOEE con el asunto escrito.
+- **WhatsApp**: botón flotante en todas las secciones (`contact.whatsapp` en `site.ts`), más el botón del contacto.
+- **Elio**: asesor virtual con 7 preguntas guiadas, resumen y recomendación; envía por correo o sigue por WhatsApp. Sin IA de pago.
 
 ## Publicar
 

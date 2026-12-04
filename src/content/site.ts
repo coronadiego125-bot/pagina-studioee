@@ -56,13 +56,13 @@ export const site = {
     phoneDisplay: '+52 56 5082 7015',
     whatsappMessage: 'Hola STUDIOEE, quiero platicar sobre un proyecto.',
     /**
-     * Cómo se envía el formulario:
-     *  - 'netlify'  → Netlify Forms (gratis al desplegar en Netlify, sin configurar nada más).
-     *  - 'endpoint' → POST JSON a `formEndpoint` (por ejemplo Formspree o tu propia API).
-     *  - 'mailto'   → abre el correo del visitante con el mensaje ya escrito (funciona en cualquier hosting).
+     * Cómo llegan a tu correo los mensajes del formulario y del asistente:
+     *  - 'auto'       → primero tu Zoho Mail (función /api/contacto en Vercel); si no está configurada,
+     *                   FormSubmit (gratis); y si nada responde, abre el correo del visitante con el mensaje listo.
+     *  - 'zoho'       → solo Zoho Mail (requiere las variables ZOHO_USER y ZOHO_PASS en Vercel).
+     *  - 'formsubmit' → solo FormSubmit (la primera vez llega un correo de activación a tu bandeja).
      */
-    formMode: 'mailto' as 'netlify' | 'endpoint' | 'mailto',
-    formEndpoint: '',
+    formMode: 'auto' as 'auto' | 'zoho' | 'formsubmit',
   },
 
   social: [
@@ -254,6 +254,16 @@ export const faq: { q: string; a: string }[] = [
     a: 'Sí. Trabajamos en línea con empresas de todo México y Latinoamérica; las reuniones son por videollamada.',
   },
 ];
+
+/** Asistente virtual que ayuda a cada visitante a definir lo que busca. */
+export const assistant = {
+  name: 'Elio',
+  role: 'Asesor de proyectos',
+  /** Mensaje del globo que aparece junto al personaje. */
+  teaser: '¿Te ayudo a definir tu proyecto? Toma menos de un minuto.',
+  /** Segundos antes de mostrar el globo (una vez por visita). */
+  teaserDelay: 7,
+};
 
 export const contactCopy = {
   title: 'Tu próxima gran idea empieza aquí.',
