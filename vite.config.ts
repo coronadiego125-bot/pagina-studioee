@@ -11,7 +11,7 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
  *     (tu dominio propio en cuanto lo conectes, o el .vercel.app mientras tanto).
  *  3. Respaldo para compilar en tu computadora.
  */
-const FALLBACK_URL = 'https://estudioee.com.mx';
+const FALLBACK_URL = 'https://studioee.com.mx';
 function siteUrl(): string {
   const raw =
     process.env.SITE_URL ||

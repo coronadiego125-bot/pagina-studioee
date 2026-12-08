@@ -49,7 +49,7 @@ export const site = {
   },
 
   contact: {
-    email: 'hola@estudioee.com.mx',
+    email: 'hola@studioee.com.mx',
     /** WhatsApp en formato internacional, solo dígitos (52 + lada + número). Déjalo vacío para ocultar el botón. */
     whatsapp: '525650827015',
     /** Cómo se muestra el número en la página. */

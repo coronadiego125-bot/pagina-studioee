@@ -1,10 +1,10 @@
 // Función de Vercel: recibe el formulario y el asistente, y envía el correo
 // desde tu cuenta de Zoho Mail a tu bandeja. Configura en Vercel → Settings →
 // Environment Variables:
-//   ZOHO_USER        hola@estudioee.com.mx        (cuenta que envía)
+//   ZOHO_USER        hola@studioee.com.mx        (cuenta que envía)
 //   ZOHO_PASS        contraseña de aplicación de Zoho (no tu contraseña normal)
 //   ZOHO_SMTP_HOST   smtppro.zoho.com             (opcional; .eu/.in según tu región)
-//   CONTACT_TO       hola@estudioee.com.mx        (opcional; a dónde llegan los mensajes)
+//   CONTACT_TO       hola@studioee.com.mx        (opcional; a dónde llegan los mensajes)
 import nodemailer from 'nodemailer';
 
 const LIMITS = { nombre: 120, correo: 160, telefono: 40, empresa: 160, tipo: 80, presupuesto: 80, objetivo: 160, plazo: 80, mensaje: 4000, origen: 40 };

@@ -58,7 +58,7 @@ Colores y tipografías: **`src/styles/tokens.css`**.
 
 ## Formulario, WhatsApp y asistente
 
-- **Formulario y asistente Elio** envían el mensaje directo a `hola@estudioee.com.mx` desde tu Zoho Mail (función `api/contacto.js`).
+- **Formulario y asistente Elio** envían el mensaje directo a `hola@studioee.com.mx` desde tu Zoho Mail (función `api/contacto.js`).
   Configuración en `PUBLICAR-EN-VERCEL.md` (variables `ZOHO_USER` y `ZOHO_PASS`). Respaldo automático: FormSubmit y, al final, `mailto`.
 - **Enlaces de correo**: abren un correo nuevo ya dirigido a STUDIOEE con el asunto escrito.
 - **WhatsApp**: botón flotante en todas las secciones (`contact.whatsapp` en `site.ts`), más el botón del contacto.
@@ -69,7 +69,7 @@ Colores y tipografías: **`src/styles/tokens.css`**.
 **Vercel**: sigue **`PUBLICAR-EN-VERCEL.md`** (paso a paso, con o sin GitHub). `vercel.json` ya define instalación, compilación, caché y encabezados de seguridad.
 **Netlify**: importa el repositorio; `netlify.toml` ya lo tiene configurado.
 
-El dominio para el SEO se toma solo: variable `SITE_URL` si existe, si no el dominio de producción de Vercel, y fuera de Vercel el respaldo `https://estudioee.com.mx` de `vite.config.ts`.
+El dominio para el SEO se toma solo: variable `SITE_URL` si existe, si no el dominio de producción de Vercel, y fuera de Vercel el respaldo `https://studioee.com.mx` de `vite.config.ts`.
 
 ## SEO y buscadores con IA (Google, ChatGPT, Gemini)
 
@@ -89,7 +89,7 @@ Todo se genera al compilar desde `src/content/site.ts` (archivo `src/seo.ts`), a
 
 **Lo que tienes que hacer tú al publicar** (ningún sitio aparece arriba sin esto)
 
-1. **Dominio**: conecta `estudioee.com.mx` en Vercel y vuelve a publicar (*Redeploy*): canonical, sitemap, robots y `llms.txt` lo toman solos.
+1. **Dominio**: conecta `studioee.com.mx` en Vercel y vuelve a publicar (*Redeploy*): canonical, sitemap, robots y `llms.txt` lo toman solos.
 2. **Redes reales**: pon tus URLs en `site.social`. Las que se dejan genéricas no se publican en los datos estructurados; las reales ayudan a que Google y la IA confirmen que eres la misma marca (`sameAs`).
 3. **Google Search Console**: verifica el dominio y envía `https://tudominio.com/sitemap.xml`. Esto cubre Google y Gemini.
 4. **Bing Webmaster Tools**: verifica el dominio (puedes importarlo desde Search Console) y envía el sitemap. **ChatGPT busca en el índice de Bing**, así que este paso es clave para aparecer ahí.
